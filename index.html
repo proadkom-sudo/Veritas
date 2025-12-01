@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VERITAS // AI Detection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            colors: {
+              glass: 'rgba(255, 255, 255, 0.05)',
+              'glass-border': 'rgba(255, 255, 255, 0.1)',
+              neon: {
+                blue: '#00f3ff',
+                purple: '#bc13fe',
+                green: '#0aff68',
+                red: '#ff2a2a'
+              }
+            },
+            animation: {
+              'scan': 'scan 3s linear infinite',
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              scan: {
+                '0%': { top: '0%', opacity: '0' },
+                '10%': { opacity: '1' },
+                '90%': { opacity: '1' },
+                '100%': { top: '100%', opacity: '0' },
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      body {
+        background-color: #050505;
+        color: #ffffff;
+        overflow-x: hidden;
+      }
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0a0a0a;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 3px;
+      }
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      @media print {
+        @page { margin: 1cm; size: landscape; }
+        body {
+          background-color: #ffffff !important;
+          color: #000000 !important;
+          overflow: visible !important;
+        }
+        .glass-panel {
+          background: transparent !important;
+          border: 1px solid #000 !important;
+          backdrop-filter: none !important;
+          box-shadow: none !important;
+          border-radius: 4px !important;
+        }
+        /* Override text colors for print */
+        .text-white, .text-white\/50, .text-white\/40, .text-white\/70, .text-white\/30, .text-white\/20, 
+        .text-neon-blue, .text-neon-green, .text-neon-red, .text-neon-purple {
+          color: #000000 !important;
+          text-shadow: none !important;
+        }
+        /* Hide decorative elements */
+        .animate-scan, .animate-pulse, .animate-pulse-slow {
+          display: none !important;
+        }
+        /* Ensure images print clearly */
+        img {
+          opacity: 1 !important;
+          filter: none !important;
+        }
+        
+        /* Table enhancements for print */
+        .print\:grid {
+          display: grid !important;
+        }
+        .print\:border-black {
+          border-color: #000 !important;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.5.1",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

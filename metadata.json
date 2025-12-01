@@ -1,0 +1,7 @@
+{
+  "name": "VERITAS 2",
+  "description": "Enterprise-grade Deepfake Forensics & Computer Vision Analysis Platform. Detects diffusion artifacts, GAN fingerprints, and temporal inconsistencies using advanced multimodal AI.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
